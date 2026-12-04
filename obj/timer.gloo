@@ -1,0 +1,61 @@
+#
+# Timer: run a script once after a while (after), or every so often
+# (every).
+#
+# Run it as a script:  gloo obj/timer.gloo
+# The file loads and on_load starts the timers. Then gloo waits while a
+# timer is running, and quits once none is left (about 4 seconds here).
+#
+# A timer never goes off in the middle of another script: a tick that
+# comes due while a script runs waits for it to end. At the gloo prompt
+# a tick's output appears above the prompt, and what you'd typed stays.
+#
+timer [can] :
+
+  # How often the beat goes off (seconds), and how many beats. An
+  # interval can be an alias to a constant like this one.
+  BEAT_SECONDS [int] : 1
+  BEATS [int] : 4
+
+  count [int] : 0
+
+  #
+  # every: goes off every BEAT_SECONDS until it's stopped. This one
+  # stops itself after BEATS beats. On the first beat it snoozes the
+  # tea (restart starts the count again).
+  #
+  beat [timer] :
+    every [alias] : timer.BEAT_SECONDS
+    on_tick [script] :
+      tell timer.count to inc
+      show 'beat ' + timer.count
+      if timer.count = 1 then run timer.snooze
+      if timer.count = timer.BEATS then tell timer.beat to stop
+
+  #
+  # after: goes off once, then stops. The interval can be a number of
+  # seconds, or a whole number and a unit: second, minute, hour, day,
+  # week, fortnight, month, year (2 seconds, 4 minutes, 1 hour).
+  #
+  tea [timer] :
+    after [string] : 2 seconds
+    on_tick [script] :
+      show 'Tea is ready'
+
+  snooze [script] :
+    tell timer.tea to restart
+    show '  (tea snoozed: 2 more seconds)'
+
+  on_load [script] :
+    show '----- timers -----' (white)
+    tell timer.beat to start
+    tell timer.tea to start
+
+    # running? puts the answer in it.
+    check timer.tea for running?
+    show 'tea running? ' + it
+
+    # A second start would warn (Timer 'tea' is already running.) and
+    # change nothing; stop on a stopped timer warns too.
+
+    show 'on_load is done; the timers go off from here.'

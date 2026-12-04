@@ -1,0 +1,129 @@
+#
+# gloo-cli: a timer in a shell app.
+#
+# Run it as a gloo app:
+#
+#   gloo --app core_libraries/cli/timer
+#
+# Then try:
+#   tea      start a 10-second tea timer
+#   (start typing something, and leave it half typed)
+#            the timer goes off above the prompt; what you typed stays
+#   tea      again, while it's running: it's already brewing
+#   snooze   start the tea's 10 seconds again
+#   name     answer a question; if the tea goes off while the question
+#            waits, it shows above the question
+#   status   is the tea timer running?
+#   quit
+#
+# The clock timer shows the time every 30 seconds while the app runs.
+#
+# The app's own log: once the shell has started, log writes to
+# ~/gloo/logs/timer.log (the code is blank, so it's the folder's name),
+# not to gloo.log. Watch it with:  tail -f ~/gloo/logs/timer.log
+#
+# Your settings: to change the tea time without editing this file,
+# create ~/gloo/config/timer.settings.gloo with:
+#
+#   start [can] :
+#     TEA_TIME [string] : 3 minutes
+#
+# It's applied when the shell starts, overriding the default below.
+# Secrets and keys go in timer.private.gloo instead, written the same
+# way and kept out of git; it's applied second, so it wins.
+#
+load lib cli
+
+start [can] :
+
+  TEA_TIME [string] : 10 seconds
+  CLOCK_EVERY [string] : 30 seconds
+
+  sh [shell] :
+    # Blank: the app's folder name (timer). Names its log files.
+    code [string] :
+    name [string] : Timer Demo
+    prompt [string] : timer >
+    include_quit [boolean] : true
+
+  #
+  # The timers.
+  #
+  tea_timer [timer] :
+    after [alias] : start.TEA_TIME
+    on_tick [script] :
+      show 'Tea is ready!' (green)
+      log 'tea was ready' (info)
+
+  clock [timer] :
+    every [alias] : start.CLOCK_EVERY
+    when [datetime] :
+    on_tick [script] :
+      tell ^.when to now
+      show 'The time is ' + ^.when (white)
+
+  #
+  # The commands.
+  #
+  # A second start would warn (Timer 'tea_timer' is already running.)
+  # and change nothing, so ask first.
+  brewing [bool] : false
+  tea [command] :
+    description [string] : Start the tea timer
+    action [script] :
+      check start.tea_timer for running?
+      put it into start.brewing
+      if start.brewing then show 'The tea is already brewing; try snooze.'
+      unless start.brewing do run start.brew
+
+  brew [script] :
+    tell start.tea_timer to start
+    show 'Tea in ' + start.TEA_TIME
+    log 'tea started' (info)
+
+  snooze [command] :
+    description [string] : Start the tea timer's count again
+    action [script] :
+      tell start.tea_timer to restart
+      show 'Tea in ' + start.TEA_TIME + ', again'
+
+  status [command] :
+    description [string] : Is the tea timer running?
+    action [script] :
+      check start.tea_timer for running?
+      show 'Tea timer running? ' + it
+
+  who [ask] :
+    prompt [string] : What is your name?
+    result [string] :
+
+  name [command] :
+    description [string] : Answer a question while the timer runs
+    action [script] :
+      run start.who
+      show 'Hello, ' + start.who.result
+
+  help [command] :
+    description [string] : List the commands
+    action [script] :
+      show 'Commands:'
+      show '  tea      start a 10-second tea timer'
+      show '  snooze   start the tea timer again'
+      show '  status   is the tea timer running?'
+      show '  name     answer a question'
+      show '  help     this list'
+      show '  quit     leave'
+
+  on_load [script] :
+    tell start.tea to register (start.sh)
+    tell start.snooze to register (start.sh)
+    tell start.status to register (start.sh)
+    tell start.name to register (start.sh)
+    tell start.help to register (start.sh)
+
+    tell start.clock to start
+    show 'Type help for the commands.' (white)
+
+    # Hand control to the shell. When it ends, quit stops the timers.
+    tell start.sh to start
+    quit
