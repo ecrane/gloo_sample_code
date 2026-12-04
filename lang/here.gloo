@@ -4,6 +4,9 @@
 # Use ^ to refer to an object at "this" location.
 # Use ^^ to refer to an object at my parent's location.
 #   … and so on …
+#
+# Use ^[type] to climb to the nearest object of a type, instead of
+# counting carets: see alarm, below.
 # 
 here [can] :
 
@@ -11,6 +14,7 @@ here [can] :
 
 	on_load [script] :
     show ^.s
+    tell ^.alarm to start
 
   a [can] :
     s [str] : A string
@@ -20,3 +24,20 @@ here [can] :
         show ^.s
         show ^^.s
         show ^^^.s
+
+  #
+  # ^[timer] is the nearest timer above the running script, however
+  # deep the script is: here, the alarm. Moving the steps into another
+  # container wouldn't change it, where ^^^ would need counting again.
+  #
+  alarm [timer] :
+    every [string] : 1
+    rings [int] : 0
+    on_tick [script] :
+      run ^.steps.inner.ring
+    steps [can] :
+      inner [can] :
+        ring [script] :
+          tell ^[timer].rings to inc
+          show 'ring ' + ^[timer].rings
+          if ^[timer].rings = 3 then tell ^[timer] to stop
