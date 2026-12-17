@@ -1,0 +1,32 @@
+#
+# JSON arrays and records, both ways.
+#
+# parse makes a JSON array an array object, and a JSON object a
+# container; set does the reverse. An object with both a value and
+# children is written with its value under "_value".
+#
+json [can] :
+
+  j [json] : BEGIN
+    { "title": "The Art of Unix Programming",
+      "tags": ["unix", "design"],
+      "authors": [ { "name": "Eric Steven Raymond", "born": 1957 } ],
+      "file": { "_value": "taoup.md", "pages": 560 } }
+    END
+  objs [can] :
+  back [json] :
+
+  on_load [script] :
+    tell json.j to parse (json.objs)
+    show 'Parsed:' (white)
+    list json.objs
+    show json.objs.tags.-1
+    show json.objs.authors.0.name
+    show json.objs.authors.0.born + 1
+    show json.objs.file
+    show json.objs.file.pages
+
+    tell json.objs.tags to add ( 'history' )
+    tell json.back to set (json.objs)
+    show 'Back to JSON:' (white)
+    show json.back

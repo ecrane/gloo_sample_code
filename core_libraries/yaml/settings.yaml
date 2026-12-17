@@ -2,3 +2,9 @@
 app_name: Gloo Sample
 theme: light
 default_view: list
+server:
+  host: localhost
+  port: 8080
+recent:
+- notes.md
+- todo.md

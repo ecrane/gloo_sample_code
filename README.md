@@ -41,6 +41,7 @@ Use at your own risk.
    - object
    - string
    - container
+   - array (lists, and the list messages it shares with container)
    - script
    - then others as needed
  - Use lang (gloo language) for gloo concepts and syntax

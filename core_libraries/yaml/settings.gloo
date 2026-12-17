@@ -11,10 +11,12 @@ load lib yaml
 #
 # A 'yaml' object holds the path to a YAML file as its value.  Its two
 # messages take a container and match the container's children to the
-# file's top-level keys by name:
+# file's keys by name: a container child for a nested block, an array
+# child for a list.  Only the children you declare are loaded:
 #
 #   load ({container})   file keys          -> container children
-#   save ({container})   container children -> file keys (merged)
+#   save ({container})   container children -> file keys (merged;
+#                        other keys and value types are kept)
 #
 settings [can] :
 
@@ -28,6 +30,10 @@ settings [can] :
     app_name [string] :
     theme [string] :
     default_view [string] :
+    server [can] :
+      host [string] :
+      port [int] :
+    recent [array] :
 
   on_load [script] :
     put $.gloo_projects + ^.path into ^.file
@@ -44,6 +50,9 @@ settings [can] :
     show 'app_name: ' + ^.data.app_name
     show 'theme: ' + ^.data.theme
     show 'default_view: ' + ^.data.default_view
+    show 'server: ' + ^.data.server.host + ':' + ^.data.server.port
+    tell ^.data.recent to join ( ', ' )
+    show 'recent: ' + it
 
   #
   # save: write the container back to the file.  Here we flip the
@@ -60,6 +69,14 @@ settings [can] :
     tell ^.file to load (^.data)
     show 'theme after reload: ' + ^.data.theme
 
-    show 'Restoring theme to light.' (white)
+    show 'Adding a recent file and saving...' (white)
+    tell ^.data.recent to insert_at ( 0 'ideas.md' )
+    tell ^.file to save (^.data)
+    tell ^.file to load (^.data)
+    tell ^.data.recent to join ( ', ' )
+    show 'recent after reload: ' + it
+
+    show 'Restoring theme and recent files.' (white)
     put 'light' into ^.data.theme
+    tell ^.data.recent to remove_at ( 0 )
     tell ^.file to save (^.data)

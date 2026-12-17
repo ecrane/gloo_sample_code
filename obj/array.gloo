@@ -1,0 +1,123 @@
+#
+# Array object: an ordered list of items.
+#
+# An item has no name of its own; it's named by its position, from 0.
+# A negative position counts from the end: -1 is the last item.
+#
+array [can] :
+
+  # Bare lines are untyped items: the whole line is the value.
+  colors [array] :
+    red
+    green
+    dark blue
+
+  # Typed items, quoted text, and a list of records (a container
+  # per item).
+  mixed [arr] :
+    [int] : 42
+    [bool] : true
+    '  spaces kept  '
+    [array] :
+      [can] :
+        name [string] : Ann
+        age [int] : 41
+      [can] :
+        name [string] : Bo
+        age [int] : 37
+
+  # A list of lists.
+  grid [array] :
+    [array] :
+      1
+      2
+    [array] :
+      3
+      4
+
+  # Show each item.
+  for [each] :
+    child [alias] :
+    in [alias] : array.colors
+    do [script] : show '  ' + ^.child
+
+  on_load [script] :
+    show 'Positions:' (white)
+    show array.colors.0
+    show array.colors.-1
+    show array.mixed.0 + 1
+    show '[' + array.mixed.2 + ']'
+    show array.mixed.-1.1.name
+    show array.grid.1.0
+
+    show 'Each item:' (white)
+    tell array.for to run
+
+    show 'Put and create:' (white)
+    put 'orange' into array.colors.0
+    # create adds to the end; the name given is replaced by its position.
+    create array.colors.new as string : purple
+    tell array.colors to join ( ', ' )
+    show it
+
+    run array.adding
+    run array.list_msgs
+
+  #
+  # Messages that add items. Each puts the new item's path in it.
+  #
+  adding [script] :
+    show 'Adding items:' (white)
+    tell array.tasks to add ( 'write' )
+    tell array.tasks to insert_at ( 0 'plan' )
+    tell array.tasks to join ( ', ' )
+    show it
+
+    # add_new adds an object of a type: here a container, for a record.
+    tell array.tasks to add_new ( 'can' )
+    show it
+    create array.tasks.-1.done as bool : true
+    show array.tasks.-1.done
+
+  # Filled by adding.
+  tasks [array] :
+
+  #
+  # List messages: on arrays and on containers too.
+  #
+  list_msgs [script] :
+    show 'List messages:' (white)
+    tell array.nums to sort
+    tell array.nums to join ( ' ' )
+    show it
+    tell array.nums to reverse
+    tell array.nums to unique
+    tell array.nums to join ( ' ' )
+    show it
+    tell array.nums to index_of ( '10' )
+    show it
+    tell array.nums to includes? ( '7' )
+    show it
+    tell array.nums to remove_at ( 0 )
+    tell array.nums to join ( ' ' )
+    show it
+
+    # A record list sorts by a field of each item.
+    tell array.mixed.-1 to sort ( 'age' )
+    show array.mixed.-1.0.name
+
+    # split_list makes an array from text; join is the other way.
+    put 'a,b,c' into array.csv
+    tell array.csv to split_list ( ',' array.letters )
+    show array.letters.1
+    tell array.letters to join ( ' + ' )
+    show it
+
+  nums [array] :
+    10
+    2
+    33
+    2
+    7
+  csv [string] :
+  letters [array] :

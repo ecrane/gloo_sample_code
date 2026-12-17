@@ -6,7 +6,8 @@
 # An 'md_doc' object points at a .md file and splits it into:
 #
 #   path          [file]  - the file on disk
-#   frontmatter   [can]   - the --- YAML block, one child per key
+#   frontmatter   [can]   - the --- YAML block, one child per key;
+#                           a list is an array, a nested block a can
 #   body          [text]  - everything after the frontmatter
 #
 # Messages:
@@ -42,6 +43,8 @@ doc [can] :
     show 'title: ' + ^.notes.frontmatter.title
     show 'status: ' + ^.notes.frontmatter.status
     show 'owner: ' + ^.notes.frontmatter.owner
+    tell ^.notes.frontmatter.tags to join ( ', ' )
+    show 'tags: ' + it
 
     show 'Body:' (white)
     show ^.notes.body
@@ -59,6 +62,14 @@ doc [can] :
     tell doc.notes to read
     show 'status after reload: ' + ^.notes.frontmatter.status
 
-    show 'Restoring status to draft.' (white)
+    show 'Adding a tag and saving...' (white)
+    tell ^.notes.frontmatter.tags to add ( 'review' )
+    tell doc.notes to write
+    tell doc.notes to read
+    tell ^.notes.frontmatter.tags to join ( ', ' )
+    show 'tags after reload: ' + it
+
+    show 'Restoring status and tags.' (white)
     put 'draft' into ^.notes.frontmatter.status
+    tell ^.notes.frontmatter.tags to remove_at ( -1 )
     tell doc.notes to write

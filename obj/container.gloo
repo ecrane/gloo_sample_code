@@ -8,6 +8,36 @@ container [can] :
     2 : two
     3 : three
 
-	on_load [script] :
+  # Children with names; the list messages work on them too.
+  scores [can] :
+    ann [int] : 41
+    bo [int] : 7
+    cy [int] : 19
+
+  on_load [script] :
     # Show container as key-values in table.
-		tell container.data to show_key_value_table
+    tell container.data to show_key_value_table
+    run container.list_msgs
+
+  #
+  # List messages. sort, reverse and unique change the order of the
+  # children (and the order they're saved in).
+  #
+  list_msgs [script] :
+    show 'List messages:' (white)
+    tell container.scores to join ( ' ' )
+    show it
+    tell container.scores to sort
+    tell container.scores to join ( ' ' )
+    show it
+    # A position, for a container (only an array's path takes one).
+    tell container.scores to child_path_at ( 0 )
+    show it
+    tell container.scores to reverse
+    tell container.scores to index_of ( '19' )
+    show it
+    tell container.scores to includes? ( '7' )
+    show it
+    tell container.scores to remove_at ( -1 )
+    tell container.scores to join ( ', ' )
+    show it
