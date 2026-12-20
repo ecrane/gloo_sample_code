@@ -6,7 +6,7 @@
 # done), and leaves you at the gloo prompt with everything that was
 # loaded and done so far still there to look at.
 #
-# Run it at a terminal:  gloo ~/dev/gloo_sample_code/lang/ctrl_c.gloo
+# Run it at a terminal, from this repo's folder:  gloo lang/ctrl_c.gloo
 #
 # Two ways to try it:
 #
