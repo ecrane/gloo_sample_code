@@ -14,10 +14,16 @@ container [can] :
     bo [int] : 7
     cy [int] : 19
 
+  # A container can have a value of its own, as well as children.
+  shelf [can] : Fiction
+    a [string] : Emma
+    b [string] : Middlemarch
+
   on_load [script] :
     # Show container as key-values in table.
     tell container.data to show_key_value_table
     run container.list_msgs
+    run container.own_value
 
   #
   # List messages. sort, reverse and unique change the order of the
@@ -41,3 +47,13 @@ container [can] :
     tell container.scores to remove_at ( -1 )
     tell container.scores to join ( ', ' )
     show it
+
+  #
+  # A container's own value. show looks at the value, not the
+  # children (most containers have none, and show a blank line);
+  # list shows the container and everything under it.
+  #
+  own_value [script] :
+    show 'A container\'s own value:' (white)
+    show container.shelf
+    list container.shelf
