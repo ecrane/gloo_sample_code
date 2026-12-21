@@ -30,22 +30,22 @@ container [can] :
   # children (and the order they're saved in).
   #
   list_msgs [script] :
-    show 'List messages:' (white)
-    tell container.scores to join ( ' ' )
+    show 'List messages:' in white
+    tell container.scores to join ' '
     show it
     tell container.scores to sort
-    tell container.scores to join ( ' ' )
+    tell container.scores to join ' '
     show it
     # A position, for a container (only an array's path takes one).
-    tell container.scores to child_path_at ( 0 )
+    tell container.scores to child_path_at 0
     show it
     tell container.scores to reverse
-    tell container.scores to index_of ( '19' )
+    tell container.scores to index_of '19'
     show it
-    tell container.scores to includes? ( '7' )
+    tell container.scores to includes? '7'
     show it
-    tell container.scores to remove_at ( -1 )
-    tell container.scores to join ( ', ' )
+    tell container.scores to remove_at -1
+    tell container.scores to join ', '
     show it
 
   #
@@ -54,6 +54,6 @@ container [can] :
   # list shows the container and everything under it.
   #
   own_value [script] :
-    show 'A container\'s own value:' (white)
+    show 'A container\'s own value:' in white
     show container.shelf
     list container.shelf

@@ -47,7 +47,7 @@ timer [can] :
     show '  (tea snoozed: 2 more seconds)'
 
   on_load [script] :
-    show '----- timers -----' (white)
+    show '----- timers -----' in white
     tell timer.beat to start
     tell timer.tea to start
 

@@ -5,7 +5,7 @@ json [can] :
   on_load [script] :
     list json.objs
     show "  -------------------------"
-    tell json.j to set (json.objs)
+    tell json.j to set json.objs
     show json.j
     show "  -------------------------"
   j [json] : 

@@ -17,8 +17,8 @@ json [can] :
   back [json] :
 
   on_load [script] :
-    tell json.j to parse (json.objs)
-    show 'Parsed:' (white)
+    tell json.j to parse json.objs
+    show 'Parsed:' in white
     list json.objs
     show json.objs.tags.-1
     show json.objs.authors.0.name
@@ -26,7 +26,7 @@ json [can] :
     show json.objs.file
     show json.objs.file.pages
 
-    tell json.objs.tags to add ( 'history' )
-    tell json.back to set (json.objs)
-    show 'Back to JSON:' (white)
+    tell json.objs.tags to add 'history'
+    tell json.back to set json.objs
+    show 'Back to JSON:' in white
     show json.back

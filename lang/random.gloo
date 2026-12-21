@@ -7,7 +7,7 @@ random [can] :
   
   on_load [script] :
     show
-    show 'UUIDs' (white)
+    show 'UUIDs' in white
     tell ^.s to gen_uuid
     show ^.s
     tell ^.s to gen_uuid
@@ -16,29 +16,29 @@ random [can] :
     show ^.s
     show
 
-    show 'Base64 Strings' (white)
+    show 'Base64 Strings' in white
     tell ^.s to gen_base64
     show ^.s
-    tell ^.s to gen_base64 (4)
+    tell ^.s to gen_base64 4
     show ^.s
-    tell ^.s to gen_base64 (30)
+    tell ^.s to gen_base64 30
     show ^.s
     show
 
-    show 'Hex Strings' (white)
+    show 'Hex Strings' in white
     tell ^.s to gen_hex
     show ^.s
-    tell ^.s to gen_hex (5)
+    tell ^.s to gen_hex 5
     show ^.s
-    tell ^.s to gen_hex (20)
+    tell ^.s to gen_hex 20
     show ^.s
     show
 
-    show 'alphanumeric Strings' (white)
+    show 'alphanumeric Strings' in white
     tell ^.s to gen_alphanumeric
     show ^.s
-    tell ^.s to gen_alphanumeric (5)
+    tell ^.s to gen_alphanumeric 5
     show ^.s
-    tell ^.s to gen_alphanumeric (20)
+    tell ^.s to gen_alphanumeric 20
     show ^.s
     show

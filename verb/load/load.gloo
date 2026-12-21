@@ -6,7 +6,7 @@ load [can] :
   msg [string] : This file loaded.
 
   on_load [script] :
-    show ^.msg (white)
+    show ^.msg in white
     # These files sit next to this one
     load a
     load b

@@ -45,13 +45,13 @@ settings [can] :
   # load: pull the file's values into the container.
   #
   read [script] :
-    show 'Reading settings.yaml:' (white)
-    tell ^.file to load (^.data)
+    show 'Reading settings.yaml:' in white
+    tell ^.file to load ^.data
     show 'app_name: ' + ^.data.app_name
     show 'theme: ' + ^.data.theme
     show 'default_view: ' + ^.data.default_view
     show 'server: ' + ^.data.server.host + ':' + ^.data.server.port
-    tell ^.data.recent to join ( ', ' )
+    tell ^.data.recent to join ', '
     show 'recent: ' + it
 
   #
@@ -60,23 +60,23 @@ settings [can] :
   # sample file is unchanged after running.
   #
   write_and_restore [script] :
-    show 'Changing theme to dark and saving...' (white)
+    show 'Changing theme to dark and saving...' in white
     put 'dark' into ^.data.theme
-    tell ^.file to save (^.data)
+    tell ^.file to save ^.data
 
     # A fresh load shows the new value came from the file.
     put 'nothing' into ^.data.theme
-    tell ^.file to load (^.data)
+    tell ^.file to load ^.data
     show 'theme after reload: ' + ^.data.theme
 
-    show 'Adding a recent file and saving...' (white)
-    tell ^.data.recent to insert_at ( 0 'ideas.md' )
-    tell ^.file to save (^.data)
-    tell ^.file to load (^.data)
-    tell ^.data.recent to join ( ', ' )
+    show 'Adding a recent file and saving...' in white
+    tell ^.data.recent to insert_at 0 'ideas.md'
+    tell ^.file to save ^.data
+    tell ^.file to load ^.data
+    tell ^.data.recent to join ', '
     show 'recent after reload: ' + it
 
-    show 'Restoring theme and recent files.' (white)
+    show 'Restoring theme and recent files.' in white
     put 'light' into ^.data.theme
-    tell ^.data.recent to remove_at ( 0 )
-    tell ^.file to save (^.data)
+    tell ^.data.recent to remove_at 0
+    tell ^.file to save ^.data

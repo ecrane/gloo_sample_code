@@ -33,7 +33,7 @@ colorize [can] :
 
     run colorize.banner
 
-    show 'The assembled line is also in it:' (white)
+    show 'The assembled line is also in it:' in white
     run colorize.status
     put it into colorize.captured
     show colorize.captured

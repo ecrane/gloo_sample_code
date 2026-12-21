@@ -11,22 +11,22 @@ convert [can] :
 
 	# Do a bunch of things
 	on_load [script] :
-		show '--- Beginning of week ---' (white)
+		show '--- Beginning of week ---' in white
 		tell convert.dt to now
 		tell convert.dt to begin_week
 		show convert.dt
 
-		show '--- Just the date ---' (white)
+		show '--- Just the date ---' in white
 		put convert.dt into convert.d
 		show convert.d
 
-		show '--- End of week ---' (white)
+		show '--- End of week ---' in white
 		tell convert.dt to now
 		tell convert.dt to end_week
 		show convert.dt
 
-		show '--- Just the date ---' (white)
+		show '--- Just the date ---' in white
 		put convert.dt into convert.d
 		show convert.d
 
-		show 'Done.' (blue)
+		show 'Done.' in blue

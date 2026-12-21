@@ -43,5 +43,5 @@ text [container] :
 	# 
 	f [file] : /path/to/text/file.txt
 	page_file [script] :
-		tell ^.f to read (^.t)
+		tell ^.f to read ^.t
     tell ^.t to page

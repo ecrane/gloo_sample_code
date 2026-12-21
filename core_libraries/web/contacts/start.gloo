@@ -22,7 +22,7 @@ start [container] :
   msg [str] : Contacts
 
   on_load [script] :
-    log ^.msg (info)
+    log ^.msg as info
     show ^.msg
 
     #

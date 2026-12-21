@@ -42,7 +42,7 @@ check [container] :
   #   responds_to?  - does the object understand a given message?
   #
   any_object_checks [script] :
-    show 'Any-object checks:' (white)
+    show 'Any-object checks:' in white
 
     show 'Is the greeting blank?'
     check check.greeting for blank?
@@ -61,47 +61,47 @@ check [container] :
     show it
 
     show 'Does the greeting respond to up?'
-    check check.greeting for responds_to? ( "up" )
+    check check.greeting for responds_to? "up"
     show it
 
     show 'Does the greeting respond to fly?'
-    check check.greeting for responds_to? ( "fly" )
+    check check.greeting for responds_to? "fly"
     show it
 
   #
   # String questions (also available on text objects).
   #
   string_checks [script] :
-    show 'String checks:' (white)
+    show 'String checks:' in white
 
     show 'Does the greeting start with Hello?'
-    check check.greeting for starts_with? ( "Hello" )
+    check check.greeting for starts_with? "Hello"
     show it
 
     show 'Does the greeting end with an exclamation point?'
-    check check.greeting for ends_with? ( "!" )
+    check check.greeting for ends_with? "!"
     show it
 
     show 'Does the greeting contain World?'
-    check check.greeting for substring? ( "World" )
+    check check.greeting for substring? "World"
     show it
 
     show 'Does the greeting contain xyz?'
-    check check.greeting for substring? ( "xyz" )
+    check check.greeting for substring? "xyz"
     show it
 
   #
   # Container question: does a child with the given name exist?
   #
   container_checks [script] :
-    show 'Container checks:' (white)
+    show 'Container checks:' in white
 
     show 'Is there a child named first?'
-    check check.data for child_exists ( "first" )
+    check check.data for child_exists "first"
     show it
 
     show 'Is there a child named third?'
-    check check.data for child_exists ( "third" )
+    check check.data for child_exists "third"
     show it
 
   #
@@ -109,14 +109,14 @@ check [container] :
   # result, so a check pairs naturally with if / unless.
   #
   acting_on_the_result [script] :
-    show 'Acting on the result:' (white)
+    show 'Acting on the result:' in white
 
     check check.empty_msg for blank?
     if it then put 'default value' into check.empty_msg
     show check.empty_msg
 
     # The '<-' shortcut means the same as 'check'.
-    <- check.greeting for starts_with? ( "Hello" )
+    <- check.greeting for starts_with? "Hello"
     if it then show 'greeting looks right'
 
   #
@@ -124,5 +124,5 @@ check [container] :
   #   Missing message!
   #
   missing_message_error [script] :
-    show 'Expect an error:' (white)
+    show 'Expect an error:' in white
     check check.greeting

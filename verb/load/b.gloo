@@ -3,4 +3,4 @@
 #
 b [can] :
   on_load [script] :
-    show 'b loaded' (green)
+    show 'b loaded' in green

@@ -38,7 +38,7 @@ eval [container] :
   # Evaluate an expression; the answer lands in 'it'.
   #
   arithmetic [script] :
-    show 'Arithmetic:' (white)
+    show 'Arithmetic:' in white
 
     show 'count times three:'
     eval eval.count * 3
@@ -52,7 +52,7 @@ eval [container] :
   # A comparison evaluates to a boolean.
   #
   comparisons [script] :
-    show 'Comparisons:' (white)
+    show 'Comparisons:' in white
 
     show 'is count equal to 5?'
     eval eval.count = 5
@@ -67,7 +67,7 @@ eval [container] :
   # store it with 'put', or branch on it with 'if' / 'unless'.
   #
   feeding_it_forward [script] :
-    show 'Feeding it forward:' (white)
+    show 'Feeding it forward:' in white
 
     eval eval.count + 1
     put it into eval.count
@@ -82,7 +82,7 @@ eval [container] :
   # put also stores it in a named object, show also prints it.
   #
   three_ways [script] :
-    show 'Same evaluation, different side effect:' (white)
+    show 'Same evaluation, different side effect:' in white
 
     eval 2 + 2
     show it
@@ -97,7 +97,7 @@ eval [container] :
   # 'noop' spells the intent out: a statement that does nothing.
   #
   the_no_op [script] :
-    show 'The no-op:' (white)
+    show 'The no-op:' in white
 
     eval
     show it

@@ -81,7 +81,7 @@ interactive [can] :
     run interactive.main
 
   on_load [script] :
-    show 'gloo-cli interactive objects (not run here):' (white)
+    show 'gloo-cli interactive objects (not run here):' in white
     show '  run interactive.ask_name     - a text prompt'
     show '  run interactive.pick_color   - a single-choice select'
     show '  run interactive.confirm_it   - a yes/no confirm'

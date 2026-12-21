@@ -7,7 +7,7 @@ json [can] :
     show "  -------------------------"
     show json.j
     show "  -------------------------"
-    tell json.j to parse (json.objs)
+    tell json.j to parse json.objs
     list json.objs
   j [json] : BEGIN
     { "title":"Brute Force",

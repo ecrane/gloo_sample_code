@@ -28,7 +28,7 @@ exceptions [container] :
   # 'error_data' is populated by the engine before this runs.
   #
   on_error [script] :
-    show 'on_error fired -> ' + ^.error_data.message (yellow)
+    show 'on_error fired -> ' + ^.error_data.message in yellow
 
   error_data [can] :
     message [string] :
@@ -39,7 +39,7 @@ exceptions [container] :
   # 'exception_data' is populated by the engine before this runs.
   #
   on_exception [script] :
-    show 'on_exception fired -> ' + ^.exception_data.message (yellow)
+    show 'on_exception fired -> ' + ^.exception_data.message in yellow
 
   exception_data [can] :
     message [string] :
@@ -58,7 +58,7 @@ exceptions [container] :
   # script keeps going with the line after the one that failed.
   #
   demo_error [script] :
-    show 'Sending a message to an object that does not exist...' (white)
+    show 'Sending a message to an object that does not exist...' in white
     tell no_such_object_anywhere to run
     show 'execution continued past the bad line'
 
@@ -80,7 +80,7 @@ exceptions [container] :
   # 'on_exception' still fires and execution still continues.
   #
   demo_exception [script] :
-    show 'Throwing on purpose...' (white)
+    show 'Throwing on purpose...' in white
     throw "something unexpected happened"
     show 'execution continued past the throw'
 

@@ -8,7 +8,7 @@ assign [can] :
   on_load [script] :
     put '{"title":"Brute Force","meta":{"year":"2003"}}' into assign.j
 
-    tell assign.j to get ('title')
+    tell assign.j to get 'title'
     show it
-    tell assign.j to get ('meta.year')
+    tell assign.j to get 'meta.year'
     show it

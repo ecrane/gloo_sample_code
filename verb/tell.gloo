@@ -27,6 +27,15 @@ tell [container] :
     tell tell.i to inc
     show tell.i
 
+    # A message's params are the words after its name.
+    put 'a-b-c' into tell.str
+    tell tell.str to gsub '-' '+'
+    show tell.str
+
+    # A group is one param, worked out first.
+    tell tell.str to sub ( 'a' + '+' ) 'z'
+    show tell.str
+
   i [integer] : 42
   str [string] : upper case
 

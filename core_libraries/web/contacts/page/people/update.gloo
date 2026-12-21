@@ -34,4 +34,4 @@ page [can] :
         if ^.params.pinned = 'true' then put 1 into ^.params.pinned_int
 
         run ^.write
-        go '/people/' + ^.params.id (hard)
+        go '/people/' + ^.params.id hard

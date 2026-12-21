@@ -9,5 +9,5 @@ decimal [can] :
     show decimal.x
     put decimal.x / 3 into decimal.x
     show decimal.x
-    tell decimal.x to round (1)
+    tell decimal.x to round 1
     show decimal.x

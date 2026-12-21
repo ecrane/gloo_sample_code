@@ -11,7 +11,7 @@ read [can] :
     put gloo.gloo_projects and read.path into read.f
 
     # Read the entire file into the given target object
-    tell read.f to read (read.msg)
+    tell read.f to read read.msg
     show read.msg
 		
 		show '--------'

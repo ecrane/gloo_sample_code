@@ -39,7 +39,7 @@ people [can] :
     result [can] :
 
   on_load [script] :
-    show 'gloo-mysql objects declared (not run - needs a real server):' (white)
+    show 'gloo-mysql objects declared (not run - needs a real server):' in white
     show '  run people.list_them   - select every row'
     show '  run people.find_them   - select by last name'
 

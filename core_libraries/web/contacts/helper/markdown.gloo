@@ -18,4 +18,4 @@ helper [can] :
     result [text] :
 
     on_invoke [script] :
-      tell helper.render_md.params.text to render ( helper.render_md.result )
+      tell helper.render_md.params.text to render helper.render_md.result

@@ -23,10 +23,10 @@ start [can] :
     load help
 
     # Each command registers itself with the shell by name.
-    tell hello to register (shell)
-    tell now to register (shell)
-    tell colors to register (shell)
-    tell help to register (shell)
+    tell hello to register shell
+    tell now to register shell
+    tell colors to register shell
+    tell help to register shell
 
     # Hand control to the shell's REPL.  When the user quits, we
     # return here and shut gloo down.

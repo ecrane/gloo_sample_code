@@ -25,7 +25,7 @@ until [can] :
     done [script] : eval until.x > 100
 
   count_up [script] :
-    show '----- count past 100 -----' (white)
+    show '----- count past 100 -----' in white
     tell until.up to run
     show until.x
 
@@ -45,10 +45,10 @@ until [can] :
       tell until.picks to inc
       tell until.colors to random_child_value
       put it into until.color
-    done [script] : check until.color for starts_with? ( 'b' )
+    done [script] : check until.color for starts_with? 'b'
 
   pick_blue [script] :
-    show '----- pick until it starts with b -----' (white)
+    show '----- pick until it starts with b -----' in white
     tell until.pick to run
     show until.color ' after ' until.picks ' picks'
 
@@ -67,6 +67,6 @@ until [can] :
     done [script] : eval until.found
 
   retry [script] :
-    show '----- retry, up to 5 times -----' (white)
+    show '----- retry, up to 5 times -----' in white
     tell until.attempt to run
     show 'found on pass ' until.attempt.index

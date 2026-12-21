@@ -52,15 +52,15 @@ start [can] :
   tea_timer [timer] :
     after [alias] : start.TEA_TIME
     on_tick [script] :
-      show 'Tea is ready!' (green)
-      log 'tea was ready' (info)
+      show 'Tea is ready!' in green
+      log 'tea was ready' as info
 
   clock [timer] :
     every [alias] : start.CLOCK_EVERY
     when [datetime] :
     on_tick [script] :
       tell ^.when to now
-      show 'The time is ' + ^.when (white)
+      show 'The time is ' + ^.when in white
 
   #
   # The commands.
@@ -79,7 +79,7 @@ start [can] :
   brew [script] :
     tell start.tea_timer to start
     show 'Tea in ' + start.TEA_TIME
-    log 'tea started' (info)
+    log 'tea started' as info
 
   snooze [command] :
     description [string] : Start the tea timer's count again
@@ -115,14 +115,14 @@ start [can] :
       show '  quit     leave'
 
   on_load [script] :
-    tell start.tea to register (start.sh)
-    tell start.snooze to register (start.sh)
-    tell start.status to register (start.sh)
-    tell start.name to register (start.sh)
-    tell start.help to register (start.sh)
+    tell start.tea to register start.sh
+    tell start.snooze to register start.sh
+    tell start.status to register start.sh
+    tell start.name to register start.sh
+    tell start.help to register start.sh
 
     tell start.clock to start
-    show 'Type help for the commands.' (white)
+    show 'Type help for the commands.' in white
 
     # Hand control to the shell. When it ends, quit stops the timers.
     tell start.sh to start

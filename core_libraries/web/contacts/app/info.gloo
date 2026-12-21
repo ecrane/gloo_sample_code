@@ -7,7 +7,7 @@ info [can] :
   show [script] :
     wait 1            # give the server a moment to come up
     show ''
-    show info.msg (white)
+    show info.msg in white
 
   msg [text] : BEGIN
 

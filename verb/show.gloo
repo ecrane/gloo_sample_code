@@ -5,6 +5,7 @@
 show [container] :
 
   msg [string] : Hello Gloo World!
+  warn [string] : yellow
 
   # 
   # Show an object, literal, or the result of an expression.
@@ -14,6 +15,12 @@ show [container] :
     show 'Gloo is awesome!'
     show 3 + 4
 
-    # Show with color
-    show 'This is white text' (white)
-    show 'And this is blue' (blue)
+    # A group after a label is part of what's shown: total: 5
+    show 'total: ' ( 2 + 3 )
+
+    # Show with color: the color follows in.
+    show 'This is white text' in white
+    show 'And this is blue' in blue
+
+    # The color can be held in an object.
+    show 'And this is yellow' in show.warn

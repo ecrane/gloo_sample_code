@@ -9,4 +9,4 @@ write [can] :
 
   on_load [script] :
     put gloo.gloo_projects and write.path into write.f
-    tell write.f to write (write.msg)
+    tell write.f to write write.msg

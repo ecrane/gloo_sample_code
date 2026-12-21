@@ -82,5 +82,5 @@ tests [can] :
         refute "expected msg to hold a value"
 
         # inside ( ), use the full path instead of ^^.msg
-        check tests.example.msg for substring? ( "ok" )
+        check tests.example.msg for substring? "ok"
         assert "expected msg to contain 'ok'"

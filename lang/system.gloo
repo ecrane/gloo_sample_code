@@ -14,31 +14,31 @@ system [container] :
 		show gloo.line
 
 	show_config [script] :
-    show $.line " ----- Configuration -----" (yellow)
-		show "  hostname: " + $.hostname (white)
-		show "  user: " + $.user (white)
-		show "  user home: " + $.user_home (white)
-		show "  working dir: " + $.working_dir (white)
-		show "  gloo home: " + $.gloo_home (white)
-		show "  gloo config: " + $.gloo_config (white)
-		show "  gloo projects: " + $.gloo_projects (white)
-		show "  gloo log: " + $.gloo_log (white)
-		show "  gloo tmp: " + $.gloo_tmp (white)
+    show $.line " ----- Configuration -----" in yellow
+		show "  hostname: " + $.hostname in white
+		show "  user: " + $.user in white
+		show "  user home: " + $.user_home in white
+		show "  working dir: " + $.working_dir in white
+		show "  gloo home: " + $.gloo_home in white
+		show "  gloo config: " + $.gloo_config in white
+		show "  gloo projects: " + $.gloo_projects in white
+		show "  gloo log: " + $.gloo_log in white
+		show "  gloo tmp: " + $.gloo_tmp in white
 
 	show_terminal [script] :
-    show $.line " ----- Terminal -----" (yellow)
-    show "  lines: " + gloo.screen_lines (white)
-    show "  cols: " + gloo.screen_cols (white)
+    show $.line " ----- Terminal -----" in yellow
+    show "  lines: " + gloo.screen_lines in white
+    show "  cols: " + gloo.screen_cols in white
 		# NOTE that the following alternate syntax also works:
     # show "  lines: " + $.screen.lines (white)
     # show "  cols: " + $.screen.cols (white)
 
   show_platform [script] :
-    show $.line " ----- Platform -----" (yellow)
-    show "  cpu: " + $.platform_cpu (white)
-    show "  os: " + $.platform_os (white)
-    show "  version: " + $.platform_version (white)
-    show "  windows? " + $.platform_windows? (white)
-    show "  unix? " + $.platform_unix? (white)
-    show "  linux? " + $.platform_linux? (white)
-    show "  mac? " + $.platform_mac? (white)
+    show $.line " ----- Platform -----" in yellow
+    show "  cpu: " + $.platform_cpu in white
+    show "  os: " + $.platform_os in white
+    show "  version: " + $.platform_version in white
+    show "  windows? " + $.platform_windows? in white
+    show "  unix? " + $.platform_unix? in white
+    show "  linux? " + $.platform_linux? in white
+    show "  mac? " + $.platform_mac? in white

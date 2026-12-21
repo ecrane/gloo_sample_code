@@ -34,7 +34,7 @@ untyped [can] :
   # Comparisons are by value.
   #
   holds_anything [script] :
-    show 'Holds anything:' (white)
+    show 'Holds anything:' in white
 
     put 'some text' into untyped.slot
     show untyped.slot
@@ -51,7 +51,7 @@ untyped [can] :
   # object: blank?, contains?, responds_to?, reload, unload.
   #
   base_messages [script] :
-    show 'Base messages still work:' (white)
+    show 'Base messages still work:' in white
 
     show 'flag blank to start?'
     check untyped.flag for blank?
@@ -67,11 +67,11 @@ untyped [can] :
   # untyped object holding a string still can't receive it.
   #
   no_type_messages [script] :
-    show 'Type-specific messages do not:' (white)
+    show 'Type-specific messages do not:' in white
 
     put 'hello' into untyped.slot
     show 'does slot respond to up?'
-    check untyped.slot for responds_to? ( "up" )
+    check untyped.slot for responds_to? "up"
     show it
 
     show 'Expect an error:'

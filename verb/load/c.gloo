@@ -3,4 +3,4 @@
 #
 c [can] :
   on_load [script] :
-    show 'c loaded' (red)
+    show 'c loaded' in red

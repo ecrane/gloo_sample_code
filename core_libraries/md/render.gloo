@@ -46,7 +46,7 @@ END
   # 'show' prints the raw Markdown.
   #
   to_terminal [script] :
-    show 'Markdown source:' (white)
+    show 'Markdown source:' in white
     tell render.doc to show
 
   #
@@ -54,6 +54,6 @@ END
   # object and 'it' is true. With no dst, the HTML is in 'it'.
   #
   to_html [script] :
-    show 'Rendered HTML:' (white)
-    tell render.doc to render (render.html)
+    show 'Rendered HTML:' in white
+    tell render.doc to render render.html
     show render.html

@@ -44,7 +44,7 @@ cipher [can] :
   # Encrypt a string, then decrypt it back to the original.
   #
   round_trip [script] :
-    show 'Round trip:' (white)
+    show 'Round trip:' in white
 
     tell cipher.box to generate_keys
     show 'key:'
@@ -64,7 +64,7 @@ cipher [can] :
   # init_vector.  Copy them to a second cipher and it can decrypt.
   #
   shared_keys [script] :
-    show 'Shared keys:' (white)
+    show 'Shared keys:' in white
 
     put cipher.secret into cipher.box.data
     tell cipher.box to encrypt

@@ -36,7 +36,7 @@ create [container] :
   # Type and value are each optional, in any combination.
   #
   the_forms [script] :
-    show 'The forms:' (white)
+    show 'The forms:' in white
 
     create create.a as integer : 10
     show create.a
@@ -64,7 +64,7 @@ create [container] :
   # already exist (create it first if needed).
   #
   nesting [script] :
-    show 'Nesting:' (white)
+    show 'Nesting:' in white
 
     create create.group as container
     create create.group.x as integer : 1
@@ -79,7 +79,7 @@ create [container] :
   # path.  The existing value stays, and 'it' gets that value.
   #
   leaves_existing_alone [script] :
-    show 'Existing objects are left alone:' (white)
+    show 'Existing objects are left alone:' in white
 
     create create.keep as string : 'original'
     create create.keep as string : 'this is ignored'
@@ -90,6 +90,6 @@ create [container] :
   # Execution continues with the next line.
   #
   bad_path [script] :
-    show 'A bad path is an error:' (white)
+    show 'A bad path is an error:' in white
     create create.nope.deep as string : 'x'
     show 'continued past the bad path'

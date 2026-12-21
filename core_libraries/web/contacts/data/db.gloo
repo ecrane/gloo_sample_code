@@ -33,10 +33,10 @@ data [can] :
     unless it do run data.no_db
 
   no_db [script] :
-    show '' (red)
-    show 'Database not found: ' + data.conn.database (red)
-    show '' (red)
-    show 'Build it first:' (yellow)
-    show '  gloo core_libraries/web/contacts/db/scaffold.gloo' (yellow)
+    show '' in red
+    show 'Database not found: ' + data.conn.database in red
+    show '' in red
+    show 'Build it first:' in yellow
+    show '  gloo core_libraries/web/contacts/db/scaffold.gloo' in yellow
     show ''
     quit

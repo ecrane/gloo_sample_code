@@ -13,6 +13,6 @@ each_file [can] :
   # Run the iterator.
   on_load [script] :
     put $.working_dir and '/' into ^.for.in
-    show 'showing files in folder' (white)
-    show ^.for.in (white)
+    show 'showing files in folder' in white
+    show ^.for.in in white
     tell each_file.for to run

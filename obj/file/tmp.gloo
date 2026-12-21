@@ -18,8 +18,8 @@ tmp [can] :
     # Build the scratch file's full path inside the tmp folder
     put $.gloo_tmp and '/' and tmp.name into tmp.f
 
-    tell tmp.f to write (tmp.msg)
-    tell tmp.f to read (tmp.read_back)
+    tell tmp.f to write tmp.msg
+    tell tmp.f to read tmp.read_back
     show "Read back: " + tmp.read_back
 
     # Scratch files are ours to clean up

@@ -38,15 +38,15 @@ doc [can] :
   # read: split the file into frontmatter fields and body.
   #
   read [script] :
-    show 'Frontmatter:' (white)
+    show 'Frontmatter:' in white
     tell doc.notes to read
     show 'title: ' + ^.notes.frontmatter.title
     show 'status: ' + ^.notes.frontmatter.status
     show 'owner: ' + ^.notes.frontmatter.owner
-    tell ^.notes.frontmatter.tags to join ( ', ' )
+    tell ^.notes.frontmatter.tags to join ', '
     show 'tags: ' + it
 
-    show 'Body:' (white)
+    show 'Body:' in white
     show ^.notes.body
 
   #
@@ -54,7 +54,7 @@ doc [can] :
   # then restore so the sample file is unchanged.
   #
   update_and_restore [script] :
-    show 'Setting status to review and saving...' (white)
+    show 'Setting status to review and saving...' in white
     put 'review' into ^.notes.frontmatter.status
     tell doc.notes to write
 
@@ -62,14 +62,14 @@ doc [can] :
     tell doc.notes to read
     show 'status after reload: ' + ^.notes.frontmatter.status
 
-    show 'Adding a tag and saving...' (white)
-    tell ^.notes.frontmatter.tags to add ( 'review' )
+    show 'Adding a tag and saving...' in white
+    tell ^.notes.frontmatter.tags to add 'review'
     tell doc.notes to write
     tell doc.notes to read
-    tell ^.notes.frontmatter.tags to join ( ', ' )
+    tell ^.notes.frontmatter.tags to join ', '
     show 'tags after reload: ' + it
 
-    show 'Restoring status and tags.' (white)
+    show 'Restoring status and tags.' in white
     put 'draft' into ^.notes.frontmatter.status
-    tell ^.notes.frontmatter.tags to remove_at ( -1 )
+    tell ^.notes.frontmatter.tags to remove_at -1
     tell doc.notes to write

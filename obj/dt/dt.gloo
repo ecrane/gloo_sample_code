@@ -8,46 +8,46 @@ dt [can] :
 
 	# Do a bunch of things
 	on_load [script] :
-		show '--- First showing current datetime ---' (white)
+		show '--- First showing current datetime ---' in white
 		tell dt.d to now
 		show dt.d
 
-		show '--- Beginning of day ---' (white)
+		show '--- Beginning of day ---' in white
 		tell dt.d to begin_day
 		show dt.d
 
-		show '--- End of day ---' (white)
+		show '--- End of day ---' in white
 		tell dt.d to end_day
 		show dt.d
 
-		show '--- Beginning of week ---' (white)
+		show '--- Beginning of week ---' in white
 		tell dt.d to begin_week
 		show dt.d
 
-		show '--- End of week ---' (white)
+		show '--- End of week ---' in white
 		tell dt.d to end_week
 		show dt.d
 
-		show '--- 1 week from now ---' (white)
+		show '--- 1 week from now ---' in white
 		put '1 week from now' into dt.d
 		show dt.d
 
 		tell ^.d to now
 
-		show '--- Beginning of month ---' (white)
+		show '--- Beginning of month ---' in white
 		tell ^.d to begin_month
 		show ^.d
 
-		show '--- End of month ---' (white)
+		show '--- End of month ---' in white
 		tell ^.d to end_month
 		show ^.d
 
-		show '--- Beginning of year ---' (white)
+		show '--- Beginning of year ---' in white
 		tell ^.d to begin_year
 		show ^.d
 
-		show '--- End of year ---' (white)
+		show '--- End of year ---' in white
 		tell ^.d to end_year
 		show ^.d
 
-		show 'Done.' (blue)
+		show 'Done.' in blue

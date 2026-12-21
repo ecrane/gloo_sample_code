@@ -28,7 +28,7 @@ uri [can] :
   # Pull the pieces out of a full URL.
   #
   parts [script] :
-    show 'Parts of the URL:' (white)
+    show 'Parts of the URL:' in white
     show uri.link
 
     show 'scheme:'
@@ -55,7 +55,7 @@ uri [can] :
   # Pieces that aren't in the URL come back empty.
   #
   missing_parts [script] :
-    show 'A bare URL has no path, query, or fragment:' (white)
+    show 'A bare URL has no path, query, or fragment:' in white
     show uri.bare
 
     tell uri.bare to get_path

@@ -20,8 +20,8 @@ app [can] :
       host [string] : localhost
       port [string] : 8095
 
-    on_start [script] : show 'contacts server started' (green)
-    on_stop [script] : show 'contacts server stopped' (yellow)
+    on_start [script] : show 'contacts server started' in green
+    on_stop [script] : show 'contacts server stopped' in yellow
 
     #
     # Defaults: the layout wrapped around every page, the home (root)

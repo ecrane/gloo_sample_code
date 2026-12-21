@@ -33,7 +33,7 @@ computed_paths [can] :
   n [int] : 0
 
   numbered_list [script] :
-    show '----- a numbered list -----' (white)
+    show '----- a numbered list -----' in white
     tell ^.add_each to run
     tell ^.list to show_key_value_table
 
@@ -55,7 +55,7 @@ computed_paths [can] :
   which [string] : weekly
 
   pick_a_job [script] :
-    show '----- run the job named in which -----' (white)
+    show '----- run the job named in which -----' in white
     run ( '^.jobs.' ^.which )
 
   #
@@ -70,7 +70,7 @@ computed_paths [can] :
   ln [alias] : computed_paths.a.s
 
   aliases [script] :
-    show '----- aliases inside parentheses -----' (white)
+    show '----- aliases inside parentheses -----' in white
 
     # put into ln: the alias forwards to its target, a.s.
     put 'computed_paths.b.t' into ^.a.s

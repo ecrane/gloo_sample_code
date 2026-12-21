@@ -11,5 +11,5 @@ each_word [can] :
 
   # Run the iterator.
   on_load [script] :
-    show 'showing words in a string' (white)
+    show 'showing words in a string' in white
     tell each_word.for to run

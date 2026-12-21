@@ -4,5 +4,5 @@
 execute [container] :
   cmd [string] : ls -lAF
 	on_load [script] :
-		show "  ** ls -lAF **" (white)
+		show "  ** ls -lAF **" in white
     exec ^.cmd

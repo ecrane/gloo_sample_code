@@ -22,7 +22,7 @@ integer [can] :
     tell ^.x to randomize
     show 'Random number (up to 100 by default): ' + ^.x
 
-    tell ^.x to randomize(6)
+    tell ^.x to randomize 6
     tell ^.x to inc
     show '6-sided dice: ' + ^.x
 

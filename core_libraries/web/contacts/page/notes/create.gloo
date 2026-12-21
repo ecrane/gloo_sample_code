@@ -28,4 +28,4 @@ page [can] :
 
       on_render [script] :
         tell ^.write to run
-        go '/people/' + ^.params.person_id (hard)
+        go '/people/' + ^.params.person_id hard

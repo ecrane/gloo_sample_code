@@ -25,4 +25,4 @@ page [can] :
       on_render [script] :
         run ^.del_notes
         run ^.del_person
-        go '/people/' (hard)
+        go '/people/' hard

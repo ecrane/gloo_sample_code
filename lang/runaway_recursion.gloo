@@ -36,7 +36,7 @@ runaway [can] :
     tell runaway.after to inc
 
   demo [script] :
-    show 'Running a script that runs itself...' (white)
+    show 'Running a script that runs itself...' in white
     run runaway.again
     show 'it is ' it
     show 'demo carried on past the line that started it'

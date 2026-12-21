@@ -19,5 +19,5 @@ each_line [can] :
 
   # Run the iterator.
   on_load [script] :
-    show 'showing lines in a text block' (white)
+    show 'showing lines in a text block' in white
     tell each_line.for to run

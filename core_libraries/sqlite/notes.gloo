@@ -80,8 +80,8 @@ notes [can] :
   #
   list_open [script] :
     run notes.open_notes
-    show 'Open notes (one row per child):' (white)
+    show 'Open notes (one row per child):' in white
     list notes.open_notes.result
 
-    show 'The first row, first column:' (white)
+    show 'The first row, first column:' in white
     show notes.open_notes.result.0.title

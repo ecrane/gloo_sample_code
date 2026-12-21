@@ -57,12 +57,12 @@ erb [can] :
     show 'Done.'
 
   interpolation [script] :
-    show 'Interpolation:' (white)
+    show 'Interpolation:' in white
     run erb.greeting
     show erb.greeting.result
 
   with_logic [script] :
-    show 'Logic in the template:' (white)
+    show 'Logic in the template:' in white
     run erb.status
     show erb.status.result
 
@@ -70,7 +70,7 @@ erb [can] :
   # Render the shared template, then change params and render again.
   #
   shared_template [script] :
-    show 'Shared template:' (white)
+    show 'Shared template:' in white
 
     run erb.logline
     show erb.logline.result

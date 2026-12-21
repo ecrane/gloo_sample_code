@@ -101,7 +101,7 @@ scaffold [can] :
   # -------------------------------------------------------------------
 
   on_load [script] :
-    show 'Building the Contacts database…' (white)
+    show 'Building the Contacts database…' in white
 
     run scaffold.drop_notes
     run scaffold.drop_people
@@ -111,7 +111,7 @@ scaffold [can] :
     run scaffold.seed_people
     run scaffold.seed_notes
 
-    show 'Done. Database ready at ' + scaffold.conn.database (green)
+    show 'Done. Database ready at ' + scaffold.conn.database in green
 
   #
   # A person is added by setting the params and running add_person.

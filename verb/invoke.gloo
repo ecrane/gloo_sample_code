@@ -19,7 +19,7 @@ invoke [can] :
     show it
     show ~>( invoke.greet 'World' )
 
-    show 'done' (white)
+    show 'done' in white
 
   #
   # Say hi to person (name)

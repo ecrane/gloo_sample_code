@@ -13,8 +13,8 @@ log [can] :
 
 	on_load [script] :
 		log "debug implicit"
-		log "debug explicit" (debug)
-		log "info" (info)
-		log "warn" (warn)
-		log "error" (error)
-		log log.msg (log.level)
+		log "debug explicit" as debug
+		log "info" as info
+		log "warn" as warn
+		log "error" as error
+		log log.msg as log.level

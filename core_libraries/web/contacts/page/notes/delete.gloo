@@ -28,4 +28,4 @@ page [can] :
       on_render [script] :
         run ^.lookup
         run ^.del
-        go '/people/' + ^.params.person_id (hard)
+        go '/people/' + ^.params.person_id hard

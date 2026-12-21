@@ -47,7 +47,7 @@ END
     messages [can] :
 
   on_load [script] :
-    show 'gloo-email objects declared (not run - needs a real server):' (white)
+    show 'gloo-email objects declared (not run - needs a real server):' in white
     show '  run mail.send_it    - send msg via smtp'
     show '  run mail.fetch_it   - fetch unseen mail via imap'
 
@@ -56,7 +56,7 @@ END
   # error is reported either way), so check it before going on.
   #
   send_it [script] :
-    tell mail.smtp to send ( mail.msg )
+    tell mail.smtp to send mail.msg
     if it then show 'sent.'
 
   fetch_it [script] :
