@@ -24,6 +24,7 @@ alias [can] :
     run alias.basic
     run alias.add
     run alias.multi_redirect
+    run alias.relative
 
   # 
   # Basic tests.
@@ -66,3 +67,18 @@ alias [can] :
   # Show a Message through multiple re-directs
   # 
   multi_redirect [script] : show alias.one
+
+  #
+  # An alias with a relative path.
+  # ^ is measured from where the alias is written, not from the
+  # script that uses it: here ^ is box, and ^^ is alias.
+  #
+  box [can] :
+    msg [string] : A message in the box
+    near [alias] : ^.msg
+    up [alias] : ^^.msg
+
+  relative [script] :
+    show 'relative aliases:' in white
+    show alias.box.near
+    show alias.box.up
