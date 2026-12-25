@@ -16,6 +16,22 @@ function [can] :
 		invoke function.add 3 4
 		show it
 
+		# A param left out keeps the value it has: its default.
+		invoke function.welcome
+		show it
+		invoke function.welcome 'Ann'
+		show it
+		invoke function.welcome
+		show it
+
+		# A value that's worked out goes in parentheses, as one param.
+		invoke function.add ( 2 * 5 ) 4
+		show it
+		show ~>( function.add ( 2 * 5 ) ~>( function.add 3 4 ) )
+
+		# A function that calls itself.
+		show '5 factorial is ' + ~>( function.factorial 5 )
+
 		show 'done' in white
 
 	#	
@@ -37,4 +53,32 @@ function [can] :
     params [container] :
       x [int] : 
 			y [int] :
-    result [string] : 
+    result [string] :
+
+  #
+  # Welcome a person, or the world if no name is given.
+  # A param keeps what the last call put in it, so after_invoke
+  # puts the default back.
+  #
+  welcome [ƒ] :
+    on_invoke [script] :
+      put 'Welcome, ' + ^.params.name into ^.result
+    after_invoke [script] :
+      put 'World' into ^.params.name
+    params [container] :
+      name [string] : World
+    result [string] :
+
+  #
+  # Multiply a number by every whole number below it.
+  # It calls itself, so it has to be recursive: each call has its own
+  # params and result. ^^ is the container the function is in.
+  #
+  factorial [ƒ] :
+    recursive [bool] : true
+    on_invoke [script] :
+      if ^.params.n < 2 then put 1 into ^.result
+      if ^.params.n > 1 then put ^.params.n * ~>( ^^.factorial ( ^.params.n - 1 ) ) into ^.result
+    params [container] :
+      n [int] :
+    result [int] :
