@@ -1,0 +1,45 @@
+#
+# Ask several things at once: and, or, not.
+#
+logic [can] :
+
+  age [int] : 30
+  name [string] : Ann
+  member [bool] : true
+  zero [int] : 0
+
+  on_load [script] :
+    show '---------- and, or, not -------------'
+    show 'is Ann a member over 18?' in white
+    show ^.age > 18 and ^.member
+    show 'is the name Bob or Ann?' in white
+    show ^.name = 'Bob' or ^.name = 'Ann'
+    show 'not a member?' in white
+    show not ^.member
+    show
+
+    show '---------- in a condition -------------'
+    if ^.age > 18 and not ^.name = '' then show 'an adult, with a name'
+    unless ^.age < 18 or ^.age > 65 do show 'between 18 and 65'
+    show
+
+    # They work left to right; parentheses group them another way.
+    show '---------- left to right -------------'
+    show 'true or true and false' in white
+    show true or true and false
+    show 'true or ( true and false )' in white
+    show true or ( true and false )
+    show
+
+    # The right side isn't worked out if the left settles it, so this
+    # never divides by zero.
+    show '---------- stops early -------------'
+    show ^.zero != 0 and 10 / ^.zero > 2
+    show
+
+    # After anything but true or false, and joins, the same as +.
+    show '---------- and also joins -------------'
+    show ^.name and ' is ' and ^.age
+    show
+
+    show 'Done.'
