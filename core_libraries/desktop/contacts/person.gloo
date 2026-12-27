@@ -1,0 +1,94 @@
+#
+# One person: a document. Each open makes its own copy, with its own data
+# and window. Open one with its file, or with '' for someone new.
+#
+people [can] :
+  person [document] :
+
+    params [can] :
+      path [string] :
+
+    # What's edited and saved. The inputs below bind to these by name.
+    data [can] :
+      name [string] :
+      email [string] :
+      phone [string] :
+      favorite [bool] :
+      notes [text] :
+
+    file [file] :
+    json [json] :
+
+    # Fill data from the file. Someone new starts blank.
+    on_read [script] :
+      if ^.params.path = '' then break
+      put ^.params.path into ^.file
+      tell ^.file to read ^.json
+      unless it then break
+      tell ^.json to parse ^.data
+
+    # Return what's wrong; returning nothing means it can be saved.
+    problem [string] :
+    on_validate [script] :
+      put '' into ^.problem
+      unless ^.data.email = '' then run ^.check_email
+      if ^.params.path = '' then run ^.check_new
+      return ^.problem
+
+    check_email [script] :
+      check ^.data.email for substring? '@'
+      unless it then put 'The email needs an @.' into ^.problem
+
+    # Someone new mustn't replace a file that's already there.
+    check_new [script] :
+      run ^.name_file
+      tell ^.file to exists?
+      if it then put 'There is already a file for that name.' into ^.problem
+
+    # A new person's file is named after them: ada_abbott.json.
+    file_name [string] :
+    name_file [script] :
+      put ^.data.name into ^.file_name
+      tell ^.file_name to down
+      tell ^.file_name to gsub ' ' '_'
+      put gloo.app + people.FOLDER + ^.file_name + people.EXT into ^.file
+
+    # Write data to the file, then show the change in the list.
+    on_write [script] :
+      tell ^.json to set ^.data
+      tell ^.json to pretty
+      tell ^.file to write ^.json
+      tell ^.file to exists?
+      unless it then break
+      put ^.file into ^.params.path
+      run people.load
+
+    window [window] :
+      title [string] : New Person
+      bind_title [string] : name
+      width [int] : 440
+      height [int] : 340
+      on_shown [script] :
+        tell ^.content.elements.name to focus
+      content [panel] :
+        layout [string] : form
+        padding [int] : 16
+        spacing [int] : 8
+        elements [can] :
+          name [field] :
+            bind [string] : name
+            required [bool] : true
+          email [field] :
+            bind [string] : email
+          phone [field] :
+            bind [string] : phone
+          favorite [checkbox] :
+            bind [string] : favorite
+          notes [field] :
+            bind [string] : notes
+            multiline [bool] : true
+            stretch [bool] : true
+          save [button] :
+            label [string] : Save
+            on_click [script] :
+              tell ^[document] to save

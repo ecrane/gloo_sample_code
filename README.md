@@ -47,3 +47,11 @@ Use at your own risk.
  - Use lang (gloo language) for gloo concepts and syntax
  - And once you have a sense of how gloo works, explore the more advanced features and core libraries
  - For a complete example, check out the contacts app in core_libraries/web/contacts
+ - For desktop apps, see core_libraries/desktop, in this order. Each is a folder, run as an app: `gloo --app core_libraries/desktop/hello`
+   - hello (the app and a timer, with no window)
+   - hello_window
+   - counter (panels, styles, menus and links)
+   - reading_list (a table with a search box)
+   - book_form (each kind of input)
+   - picker_form (picking from a long list)
+   - contacts (documents: open, edit and save)

@@ -1,0 +1,36 @@
+#
+# gloo-desktop: the smallest desktop app. No window, just the app
+# running, and a timer ticking in it.
+#
+# Run it as a gloo app:
+#
+#   gloo --app core_libraries/desktop/hello
+#
+# Then try, at the gloo (desktop) > prompt:
+#   show app.ticks               how many ticks so far
+#   tell app.tick to stop        stop the timer; the app keeps running
+#   tell app.desktop to stop     quit
+#
+load lib desktop
+
+app [can] :
+
+  TICK_EVERY [string] : 2 seconds
+  ticks [int] : 0
+
+  on_load [script] :
+    tell app.tick to start
+    tell app.desktop to start
+
+  desktop [desktop] :
+    # The code names the app's log and settings files.
+    code [string] : desktop_hello
+    name [string] : Hello
+    on_start [script] :
+      show 'The desktop has started.'
+
+  tick [timer] :
+    every [alias] : app.TICK_EVERY
+    on_tick [script] :
+      tell app.ticks to inc
+      show 'tick ' + app.ticks

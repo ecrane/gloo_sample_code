@@ -1,0 +1,140 @@
+#
+# gloo-desktop: picking from a long list (nearly 300 names).
+#
+# Run it as a gloo app:
+#
+#   gloo --app core_libraries/desktop/picker_form
+#
+# Then try:
+#   click in Authors             the list opens; type part of a name, Down,
+#                                Enter to tick it, Cmd+Return to finish
+#   Esc                          closes the list and changes nothing
+#   Editors                      the same, shown one to a line
+#   Series editor                picks just one, in a window of its own;
+#                                the Picked label follows
+#
+# The names are made up, and one has commas in it: that's why several
+# picks are kept in an array, not in text joined with commas.
+#
+load lib desktop
+
+app [can] :
+  on_load [script] :
+    run names.fill
+    tell app.desktop to start
+  desktop [desktop] :
+    code [string] : desktop_picker_form
+    name [string] : Picker Form
+    first_window [alias] : form
+    on_last_window [script] :
+      tell app.desktop to stop
+
+# The data edited: each control's value is an alias to it.
+book [can] :
+  title [string] : Emma
+  authors [array] :
+    King, Jr., Martin Luther
+    Clara Dahl
+  editors [array] :
+    Clara Dahl
+  series [string] : Hugo Frost
+  medium [string] : Book
+
+# Nearly 300 names to pick from, made as the app loads.
+names [can] :
+  all [array] :
+  first [array] :
+    Ada
+    Bram
+    Clara
+    Dev
+    Elena
+    Felix
+    Greta
+    Hugo
+    Iris
+    Jonas
+    Kira
+    Leo
+    Mara
+    Nils
+    Opal
+  last [array] :
+    Abbott
+    Baker
+    Castro
+    Dahl
+    Ellison
+    Frost
+    Gupta
+    Hale
+    Ito
+    Jensen
+    Klein
+    Lowe
+    Moreau
+    Novak
+    Okafor
+    Price
+    Quinn
+    Reyes
+    Stone
+  # Every first name with every last name, and one with commas.
+  fill [script] :
+    tell names.all to add 'King, Jr., Martin Luther'
+    tell names.each_first to run
+  each_first [each] :
+    child [alias] :
+    in [alias] : names.first
+    do [script] :
+      tell names.each_last to run
+  each_last [each] :
+    child [alias] :
+    in [alias] : names.last
+    do [script] :
+      tell names.all to add ( names.each_first.child + ' ' + names.each_last.child )
+
+form [window] :
+  title [alias] : book.title
+  width [int] : 560
+  height [int] : 420
+  on_shown [script] :
+    tell form.content.elements.title to focus
+  content [panel] :
+    layout [string] : form
+    elements [can] :
+      title [field] :
+        value [alias] : book.title
+      # Several, with ' - ' between, in a sheet (the default).
+      authors [picker] :
+        multiple [bool] : true
+        value [alias] : book.authors
+        options [alias] : names.all
+        separator [string] : ' - '
+        on_change [script] :
+          show 'authors changed'
+      # Several, each on its own line.
+      editors [picker] :
+        multiple [bool] : true
+        value [alias] : book.editors
+        options [alias] : names.all
+        one_per_line [bool] : true
+        on_change [script] :
+          show 'editors changed'
+      # Just one, in a window of its own.
+      series [picker] :
+        caption [string] : Series editor
+        value [alias] : book.series
+        options [alias] : names.all
+        window [bool] : true
+        on_change [script] :
+          show 'series changed: ' + book.series
+      # A label that follows a pick.
+      picked [label] :
+        caption [string] : Picked
+        text [alias] : book.series
+      done [button] :
+        label [string] : Done
+        default [bool] : true
+        on_click [script] :
+          tell form to close

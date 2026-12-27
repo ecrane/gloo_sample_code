@@ -1,0 +1,52 @@
+#
+# gloo-desktop: documents. A list of people, each opened in a window of
+# its own, edited, and saved to a file.
+#
+# Run it as a gloo app:
+#
+#   gloo --app core_libraries/desktop/contacts
+#
+# Then try:
+#   double-click a person        opens them; open a second one beside it
+#   change something             the close button shows a dot, and Save
+#                                and Revert in the People menu wake up
+#   Cmd+S                        saves; the list follows
+#   change something and close   asks whether to save
+#   clear the name, and save     refused: the name is required
+#   an email with no @           refused, by on_validate
+#   New Person                   its file is made by the first save
+#
+# Each person is a JSON file in the people folder, so saving changes
+# those files.
+#
+load lib desktop
+
+app [can] :
+  on_load [script] :
+    load people
+    load person
+    load list
+    run people.load
+    tell app.desktop to start
+  desktop [desktop] :
+    code [string] : desktop_contacts
+    name [string] : Contacts
+    first_window [alias] : list
+    on_last_window [script] :
+      tell app.desktop to stop
+    # Save, Revert and Close are added to the first menu.
+    menu_bar [menu_bar] :
+      items [can] :
+        people [menu] :
+          title [string] : People
+          items [can] :
+            new [mitem] :
+              label [string] : New Person
+              shortcut [string] : Cmd+N
+              do [script] :
+                tell people.person to open ''
+            all [mitem] :
+              label [string] : All People
+              shortcut [string] : Cmd+L
+              do [script] :
+                tell list to open

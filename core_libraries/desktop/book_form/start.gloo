@@ -1,0 +1,95 @@
+#
+# gloo-desktop: a form, with each kind of input. Every input's value is
+# an alias, so what's typed or picked goes straight into the book.
+#
+# Run it as a gloo app:
+#
+#   gloo --app core_libraries/desktop/book_form
+#
+# Then try:
+#   type in Title                the window's title follows
+#   abc in Price, then Tab       it isn't a number, so there's a warning
+#                                in the terminal, and it becomes 0.0
+#   the box beside Last read     no date, or a date
+#   Hide the price, Show the price
+#                                the row goes, and comes back
+#   Enter, in Title              clicks Show it all, the default button
+#
+# For a form with Save and Cancel, see the contacts sample.
+#
+load lib desktop
+
+app [can] :
+  on_load [script] :
+    tell app.desktop to start
+  desktop [desktop] :
+    code [string] : desktop_book_form
+    name [string] : Book Form
+    first_window [alias] : form
+    on_last_window [script] :
+      tell app.desktop to stop
+
+# The data edited: each control's value is an alias to it.
+book [can] :
+  title [string] : Emma
+  price [decimal] : 9.5
+  favorite [bool] : true
+  medium [string] : Book
+  last_read_at [date] :
+  added_at [date] : 2026.03.14
+  notes [text] :
+
+form [window] :
+  title [alias] : book.title
+  width [int] : 480
+  height [int] : 460
+  # Put the cursor in the first field.
+  on_shown [script] :
+    tell form.content.elements.title to focus
+  content [panel] :
+    layout [string] : form
+    elements [can] :
+      title [field] :
+        value [alias] : book.title
+      price [field] :
+        value [alias] : book.price
+      favorite [checkbox] :
+        value [alias] : book.favorite
+      medium [choice] :
+        value [alias] : book.medium
+        options [can] :
+          Book : Book
+          iBook : iBook
+          Audio_book : audio
+      last_read_at [date_picker] :
+        caption [string] : Last read
+        value [alias] : book.last_read_at
+      added_at [date_picker] :
+        value [alias] : book.added_at
+        allow_blank [bool] : false
+      notes [field] :
+        value [alias] : book.notes
+        multiline [bool] : true
+        stretch [bool] : true
+      buttons [panel] :
+        layout [string] : horizontal
+        elements [can] :
+          hide_price [button] :
+            label [string] : Hide the price
+            on_click [script] :
+              tell form.content.elements.price to hide
+          show_price [button] :
+            label [string] : Show the price
+            on_click [script] :
+              tell form.content.elements.price to show
+          show_all [button] :
+            label [string] : Show it all
+            default [bool] : true
+            on_click [script] :
+              show 'title: ' + book.title
+              show 'price: ' + book.price
+              show 'favorite: ' + book.favorite
+              show 'medium: ' + book.medium
+              show 'last read: ' + book.last_read_at
+              show 'added: ' + book.added_at
+              show 'notes: ' + book.notes

@@ -1,0 +1,160 @@
+#
+# gloo-desktop: a table of data, with a search box.
+#
+# Run it as a gloo app:
+#
+#   gloo --app core_libraries/desktop/reading_list
+#
+# Then try:
+#   type in the search box       the rows and the count follow
+#   Down, then Enter             move into the rows, and open one
+#   click a heading, twice       sort, then reverse. Years sort as
+#                                numbers, and the blank author goes last
+#   Add a Book, while a search hides it
+#                                the count doesn't change until you
+#                                clear the search
+#
+load lib desktop
+
+app [can] :
+  on_load [script] :
+    tell app.desktop to start
+  desktop [desktop] :
+    code [string] : desktop_reading_list
+    name [string] : Reading List
+    first_window [alias] : reading
+    on_last_window [script] :
+      tell app.desktop to stop
+
+#
+# The data: an array, with a container for each book. The table follows
+# what's added to it and removed from it.
+#
+books [can] :
+  NEW_TITLE [string] : A New Book
+  NEW_AUTHOR [string] : Someone
+  NEW_YEAR [int] : 2026
+
+  # Add a book at the end of the list.
+  add [script] :
+    tell books.all to add_new 'can'
+    create books.all.-1.title as string
+    put books.NEW_TITLE into books.all.-1.title
+    create books.all.-1.author as string
+    put books.NEW_AUTHOR into books.all.-1.author
+    create books.all.-1.year as int
+    put books.NEW_YEAR into books.all.-1.year
+
+  all [array] :
+    0 [can] :
+      title [string] : The Dispossessed
+      author [string] : Ursula K. Le Guin
+      year [int] : 1974
+    1 [can] :
+      title [string] : Emma
+      author [string] : Jane Austen
+      year [int] : 1815
+    2 [can] :
+      title [string] : Middlemarch
+      author [string] : George Eliot
+      year [int] : 1871
+    3 [can] :
+      title [string] : Beowulf
+      author [string] :
+      year [int] : 1000
+    4 [can] :
+      title [string] : Kindred
+      author [string] : Octavia E. Butler
+      year [int] : 1979
+    5 [can] :
+      title [string] : The Odyssey
+      author [string] : Homer
+      year [int] : -700
+    6 [can] :
+      title [string] : Dune
+      author [string] : Frank Herbert
+      year [int] : 1965
+    7 [can] :
+      title [string] : Persuasion
+      author [string] : Jane Austen
+      year [int] : 1817
+    8 [can] :
+      title [string] : Things Fall Apart
+      author [string] : Chinua Achebe
+      year [int] : 1958
+    9 [can] :
+      title [string] : Frankenstein
+      author [string] : Mary Shelley
+      year [int] : 1818
+    10 [can] :
+      title [string] : The Hobbit
+      author [string] : J. R. R. Tolkien
+      year [int] : 1937
+    11 [can] :
+      title [string] : Beloved
+      author [string] : Toni Morrison
+      year [int] : 1987
+
+reading [window] :
+  title [string] : Reading List
+  width [int] : 620
+  height [int] : 480
+
+  # Say which book is selected.
+  show_selected [script] :
+    put 'Nothing selected' into reading.content.elements.chosen.text
+    exists? reading.content.elements.table.selected.title
+    if it then put 'Selected: ' + reading.content.elements.table.selected.title into reading.content.elements.chosen.text
+
+  content [panel] :
+    padding [int] : 12
+    spacing [int] : 8
+    elements [can] :
+      table [table_view] :
+        data [alias] : books.all
+        stretch [bool] : true
+        filter [can] :
+          criteria [string] :
+          placeholder [string] : Search…
+        selected [alias] :
+        # The columns: each one's name in the data, and its heading.
+        headers [can] :
+          title : Title
+          author : Author
+          year : Year
+        widths [can] :
+          title [int] : 260
+          author [int] : 200
+        on_select [script] :
+          run reading.show_selected
+        # A real app would open a window here (see the contacts sample).
+        on_open [script] :
+          put 'Opened: ' + reading.content.elements.table.selected.title into reading.content.elements.chosen.text
+
+      chosen [label] :
+        text [string] : Nothing selected
+
+      footer [panel] :
+        layout [string] : horizontal
+        spacing [int] : 8
+        elements [can] :
+          add [button] :
+            label [string] : Add a Book
+            # The table never moves the selection by itself, so select
+            # the new book here.
+            on_click [script] :
+              run books.add
+              tell reading.content.elements.table to reload
+              put 'books.all.-1' into reading.content.elements.table.selected*
+          by_year [button] :
+            label [string] : Sort by Year
+            on_click [script] :
+              tell reading.content.elements.table to sort 'year'
+          clear [button] :
+            label [string] : Clear Search
+            on_click [script] :
+              put '' into reading.content.elements.table.filter.criteria
+          books_shown [label] :
+            text [string] : Books shown:
+          count [label] :
+            text [alias] : reading.content.elements.table.shown_count

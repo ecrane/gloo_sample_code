@@ -1,0 +1,147 @@
+#
+# gloo-desktop: panels, text styles, menus, link buttons and links, and
+# controls that are disabled or hidden.
+#
+# Run it as a gloo app:
+#
+#   gloo --app core_libraries/desktop/counter
+#
+# Then try:
+#   Add, up to the limit         the number follows each click, and Add
+#                                is disabled at the limit
+#   the Counter menu             the same actions, with shortcuts
+#   Start again                  a button that looks like a link; it's
+#                                hidden while there's nothing to clear
+#   About gloo                   a link: it opens the web page
+#
+# To change how it looks, edit the styles below and run it again.
+#
+load lib desktop
+
+app [can] :
+  on_load [script] :
+    tell app.desktop to start
+  desktop [desktop] :
+    code [string] : desktop_counter
+    name [string] : Counter Sample
+    first_window [alias] : counter
+    on_last_window [script] :
+      tell app.desktop to stop
+
+    # The app's own menu. About, Quit, Close, Edit and Window are added
+    # by gloo-desktop.
+    menu_bar [menu_bar] :
+      items [can] :
+        actions [menu] :
+          title [string] : Counter
+          items [can] :
+            add [mitem] :
+              label [string] : Add
+              shortcut [string] : Cmd+Shift+A
+              enabled [alias] : count.can_add
+              do [script] :
+                run count.add
+            subtract [mitem] :
+              label [string] : Subtract
+              shortcut [string] : Cmd+Shift+S
+              enabled [alias] : count.has_some
+              do [script] :
+                run count.subtract
+            div1 [divider] :
+            clear [mitem] :
+              label [string] : Start Again
+              shortcut [string] : Cmd+0
+              enabled [alias] : count.has_some
+              do [script] :
+                run count.clear
+
+#
+# The count, and what can be done with it. The window and the menu point
+# to these with aliases, so they follow every change.
+#
+count [can] :
+  LIMIT [int] : 5
+  value [int] : 0
+  can_add [bool] : true
+  has_some [bool] : false
+
+  add [script] :
+    tell count.value to inc
+    run count.update
+  subtract [script] :
+    tell count.value to dec
+    run count.update
+  clear [script] :
+    put 0 into count.value
+    run count.update
+
+  # Work out what can be done now.
+  update [script] :
+    put count.value < count.LIMIT into count.can_add
+    put count.value > 0 into count.has_some
+
+#
+# How text looks, in one place.
+#
+styles [can] :
+  big [can] :
+    size [int] : 48
+    weight [string] : bold
+    color [string] : #2a6f97
+    align [string] : center
+  note [can] :
+    italic [bool] : true
+    color [string] : gray
+    align [string] : center
+  centered [can] :
+    align [string] : center
+
+counter [window] :
+  title [string] : Counter
+  width [int] : 340
+  height [int] : 320
+  content [panel] :
+    padding [int] : 16
+    spacing [int] : 12
+    elements [can] :
+      number [label] :
+        text [alias] : count.value
+        style [alias] : styles.big
+      note [label] :
+        text [string] : It stops at the limit.
+        style [alias] : styles.note
+
+      # A framed panel, with its buttons side by side.
+      buttons [panel] :
+        layout [string] : horizontal
+        frame [bool] : true
+        title [string] : Change it
+        padding [int] : 10
+        spacing [int] : 8
+        elements [can] :
+          subtract [button] :
+            label [string] : Subtract
+            enabled [alias] : count.has_some
+            on_click [script] :
+              run count.subtract
+          add [button] :
+            label [string] : Add
+            enabled [alias] : count.can_add
+            default [bool] : true
+            on_click [script] :
+              run count.add
+
+      # Looks like a link, but runs a script.
+      clear [button] :
+        label [string] : Start again
+        look [string] : link
+        style [alias] : styles.centered
+        visible [alias] : count.has_some
+        on_click [script] :
+          run count.clear
+
+      # A real link: it opens the browser.
+      about [link] :
+        text [string] : About gloo
+        url [string] : https://github.com/ecrane/gloo
+        style [alias] : styles.centered

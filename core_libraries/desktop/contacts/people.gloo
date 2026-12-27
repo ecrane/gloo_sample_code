@@ -1,0 +1,29 @@
+#
+# The people, read from the JSON files in the people folder. The list
+# window shows people.all.
+#
+people [can] :
+
+  FOLDER [string] : /people/
+  EXT [string] : .json
+
+  all [array] :
+
+  # Read every person's file.
+  load [script] :
+    tell people.all to delete_children
+    put gloo.app + people.FOLDER into people.each_file.in
+    tell people.each_file to run
+
+  each_file [each] :
+    file [file] :
+    in [string] :
+    ext [string] : json
+    json [json] :
+    do [script] :
+      tell ^.file to read ^.json
+      unless it then break
+      tell people.all to add_new 'can'
+      tell ^.json to parse people.all.-1
+      create people.all.-1.path as string
+      put ^.file into people.all.-1.path

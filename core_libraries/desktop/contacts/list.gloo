@@ -1,0 +1,42 @@
+#
+# The app's first window: everyone, with a search box.
+#
+list [window] :
+  title [string] : Contacts
+  width [int] : 560
+  height [int] : 420
+  content [panel] :
+    padding [int] : 12
+    spacing [int] : 8
+    elements [can] :
+
+      # A picture above the table.
+      picture [image] :
+        path [string] :
+        height [int] : 64
+
+      table [table_view] :
+        data [alias] : people.all
+        stretch [bool] : true
+        filter [can] :
+          criteria [string] :
+          placeholder [string] : Search people…
+        selected [alias] :
+        headers [can] :
+          name : Name
+          email : Email
+          phone : Phone
+        widths [can] :
+          name [int] : 180
+          email [int] : 200
+        on_open [script] :
+          tell people.person to open list.content.elements.table.selected.path
+
+      new [button] :
+        label [string] : New Person
+        on_click [script] :
+          tell people.person to open ''
+
+  # The picture is in the app's folder, wherever that is.
+  on_open [script] :
+    put gloo.app + '/people.png' into list.content.elements.picture.path
