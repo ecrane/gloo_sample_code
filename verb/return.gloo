@@ -1,0 +1,51 @@
+#
+# End a script with an answer.
+#
+#   return          - end the script it's written in (the same as break)
+#   return {value}  - end it, and give back the value
+#
+# In a function the value goes into result; in any other script it goes
+# into it. It ends only the script it's in.
+#
+return [can] :
+
+  on_load [script] :
+    show 'A function gives back its result:'
+    show ~>( return.divide 8 2 )
+    show ~>( return.divide 8 0 )
+
+    show 'Any script can answer, in it:'
+    run ^.problem
+    show it
+    put 3 into ^.items
+    run ^.problem
+    show it
+
+    show 'In a loop, return ends the whole loop:'
+    tell ^.find to run
+    show 'found: ' + it
+
+  # The first line answers early; the second is never reached then.
+  # Shows 4, then 0.
+  divide [ƒ] :
+    params [can] :
+      x [int] :
+      y [int] :
+    on_invoke [script] :
+      if ^.params.y = 0 then return 0
+      return ^.params.x / ^.params.y
+    result [int] :
+
+  # Shows The order is empty. and then The order is fine.
+  items [int] : 0
+  problem [script] :
+    if ^.items = 0 then return 'The order is empty.'
+    return 'The order is fine.'
+
+  # The first number whose square is over 50. The script that ran the
+  # loop carries on, with the answer in it. Shows 8.
+  find [repeat] :
+    times [int] : 20
+    index [int] : 0
+    do [script] :
+      if ( ^.index * ^.index ) > 50 then return ^.index
