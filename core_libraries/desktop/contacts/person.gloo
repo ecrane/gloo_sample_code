@@ -28,22 +28,14 @@ people [can] :
       tell ^.json to parse ^.data
 
     # Return what's wrong; returning nothing means it can be saved.
-    problem [string] :
     on_validate [script] :
-      put '' into ^.problem
-      unless ^.data.email = '' then run ^.check_email
-      if ^.params.path = '' then run ^.check_new
-      return ^.problem
-
-    check_email [script] :
       check ^.data.email for substring? '@'
-      unless it then put 'The email needs an @.' into ^.problem
+      if not it and ^.data.email != '' then return 'The email needs an @.'
 
-    # Someone new mustn't replace a file that's already there.
-    check_new [script] :
-      run ^.name_file
+      # Someone new mustn't replace a file that's already there.
+      if ^.params.path = '' then run ^.name_file
       tell ^.file to exists?
-      if it then put 'There is already a file for that name.' into ^.problem
+      if it and ^.params.path = '' then return 'There is already a file for that name.'
 
     # A new person's file is named after them: ada_abbott.json.
     file_name [string] :
