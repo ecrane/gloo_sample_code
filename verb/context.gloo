@@ -1,15 +1,116 @@
-# 
-# Notes about using context
-# 
-context [container] :
-	sub [container] :
+#
+# Working with context: a place to work from.
+# After context {path}, a path that starts with @. starts there.
+#
+# The context carries forward into what a script runs, but not back.
+# So a script's @. can't be moved by the scripts, functions, events
+# or loops it runs.
+#
+# Needs gloo 7.10.
+#
+context_sample [container] :
 
-		msg [string] : Hello Gloo World!
-    
-		on_load [script] :
-         @ context.sub
-         show @.msg
-         show ^.msg
-         show it
-         @ root
-         show 'Setting the context should mean we can access local objs'
+  on_load [script] :
+    run ^.basics
+    run ^.moving
+    run ^.nested
+    run ^.with_function
+    run ^.with_event
+    run ^.with_loop
+    show ''
+    show 'All done. The context here is still the prompt\'s:'
+    context
+
+  # Show and change what's in the context.
+  basics [script] :
+    show '--- The basics' in yellow
+    context context_sample.library.emma
+    show @.title ' is ' @.status             # Emma is unread
+    put 'read' into @.status
+    show @.title ' is ' @.status             # Emma is read
+    # Without the @. a path still starts from the top.
+    show context_sample.library.dune.title   # Dune
+
+  # Ways to say where the context is.
+  moving [script] :
+    show '--- Moving the context' in yellow
+    # A path that's worked out:
+    context ( 'context_sample.library.' ^.pick )
+    show @.title                             # Dune
+    # Down from where it is now:
+    context @.author
+    show @.name                              # Frank Herbert
+    # A relative path, from this script:
+    context ^.library.emma
+    show it
+    context    # context_sample.library.emma
+    # @ is short for context.
+    @ root
+    show @.context_sample.pick               # dune
+
+  # The script run here sets its own context.
+  nested [script] :
+    show '--- A script that runs another' in yellow
+    context ^.library.emma
+    show 'before: ' @.title                  # Emma
+    run ^.helper
+    show 'after: ' @.title                   # Emma
+
+  helper [script] :
+    show '  helper starts with: ' @.title    # Emma, from nested
+    context ^.library.dune
+    show '  helper changes to: ' @.title     # Dune
+
+  # The function uses context to do its work.
+  with_function [script] :
+    show '--- A function' in yellow
+    context ^.library.emma
+    show ~>( ^.describe 'dune' )             # Dune by Frank Herbert
+    show 'after: ' @.title                   # Emma
+
+  # Describe the book with the given key.
+  describe [ƒ] :
+    params [can] :
+      key [string] :
+    on_invoke [script] :
+      context ( 'context_sample.library.' ^.params.key )
+      put @.title ' by ' @.author.name into ^.result
+    result [string] :
+
+  # The unload runs an on_unload, which sets its own context.
+  with_event [script] :
+    show '--- An event' in yellow
+    context ^.library.emma
+    tell ^.leaving to unload
+    show 'after: ' @.title                   # Emma
+
+  leaving [can] :
+    on_unload [script] :
+      context context_sample.library.dune
+      show '  on_unload is in: ' @.title     # Dune
+
+  # The loop's do script starts with this script's context.
+  with_loop [script] :
+    show '--- A loop' in yellow
+    context ^.library.emma
+    run ^.loop                               # Emma, three times
+
+  loop [repeat] :
+    times [int] : 3
+    index [int] : 0
+    do [script] : show '  ' ^.index ': ' @.title
+
+  # Which book to use in moving.
+  pick [string] : dune
+
+  library [can] :
+    emma [can] :
+      title [string] : Emma
+      status [string] : unread
+      author [can] :
+        name [string] : Jane Austen
+    dune [can] :
+      title [string] : Dune
+      status [string] : unread
+      author [can] :
+        name [string] : Frank Herbert
