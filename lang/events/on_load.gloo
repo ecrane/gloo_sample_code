@@ -1,0 +1,24 @@
+#
+# A file can have several top-level objects, each with an on_load.
+# They all run, from top to bottom, once the whole file is loaded.
+#
+settings [can] :
+  color [string] :
+  on_load [script] :
+    show "1. settings"
+    put "blue" into settings.color
+
+greeting [can] :
+  text [string] :
+  on_load [script] :
+    show "2. greeting"
+    put "The color is " and settings.color into greeting.text
+
+#
+# The one that starts the app goes last,
+# so everything above it is ready.
+#
+start [can] :
+  on_load [script] :
+    show "3. start"
+    show greeting.text
